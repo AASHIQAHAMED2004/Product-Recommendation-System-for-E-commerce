@@ -1,10 +1,3 @@
-# build_faiss.py
-"""
-Builds / loads FAISS index from data/embeddings.npy and saves:
- - data/faiss.index
- - data/id_map.npy  (array of product_ids aligned with embeddings)
-"""
-
 import faiss
 import numpy as np
 import pandas as pd

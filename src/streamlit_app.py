@@ -1,90 +1,3 @@
-# # streamlit_app.py
-# """
-# Streamlit demo:
-#  - Load meta.csv
-#  - Let user pick a product (selectbox) or paste a product_id
-#  - Show content-based similar items and hybrid-sorted items side-by-side
-# """
-
-# import streamlit as st
-# import pandas as pd
-# from recommend import recommend_similar_by_product, recommend_for_product_hybrid, load_meta, load_id_map
-# from pathlib import Path
-# from PIL import Image
-# import requests
-# from io import BytesIO
-
-# st.set_page_config(layout="wide", page_title="Product Recommender Demo")
-
-# st.title("Product Recommendation Demo (Content-based + Hybrid)")
-
-# # Load meta
-# meta = load_meta()
-# meta_short = meta[['product_id','product_name','discounted_price','rating','img_link']].fillna('')
-
-# # Sidebar input
-# st.sidebar.header("Query")
-# product_choice = st.sidebar.selectbox("Choose product (by name)", meta_short['product_name'].iloc[:1000].tolist())  # limit for speed
-# product_id = meta_short[meta_short['product_name'] == product_choice]['product_id'].values[0]
-
-# k = st.sidebar.slider("Top K", 5, 20, 10)
-# alpha = st.sidebar.slider("Embedding weight (alpha)", 0.0, 1.0, 0.7)
-
-# st.write("### Query product")
-# qrow = meta[meta['product_id'] == product_id].iloc[0]
-# cols = st.columns([1,4])
-# with cols[0]:
-#     if qrow.get('img_link'):
-#         try:
-#             response = requests.get(qrow['img_link'], timeout=4)
-#             img = Image.open(BytesIO(response.content)).convert("RGB")
-#             st.image(img, use_column_width=True)
-#         except Exception:
-#             st.write("No image")
-# with cols[1]:
-#     st.subheader(qrow.get('product_name',''))
-#     st.markdown(f"**Price:** {qrow.get('discounted_price')} — **Rating:** {qrow.get('rating')}")
-
-# # Get recommendations
-# with st.spinner("Getting recommendations..."):
-#     content_recs = recommend_similar_by_product(product_id, top_k=k)
-#     hybrid_recs = recommend_for_product_hybrid(product_id, top_k=k, alpha=alpha)
-
-# # Show side-by-side
-# st.write("## Recommendations")
-# col1, col2 = st.columns(2)
-
-# def show_recs(cols, recs, title):
-#     st.subheader(title)
-#     for r in recs:
-#         pid = r[0] if isinstance(r, tuple) else r.get('product_id')
-#         # get metadata
-#         row = meta[meta['product_id'] == str(pid)].iloc[0]
-#         st.markdown(f"**{row['product_name']}**")
-#         cols2 = st.columns([1,4])
-#         with cols2[0]:
-#             if row.get('img_link'):
-#                 try:
-#                     resp = requests.get(row['img_link'], timeout=4)
-#                     img = Image.open(BytesIO(resp.content)).convert("RGB")
-#                     st.image(img, width=80)
-#                 except Exception:
-#                     st.write("")
-#         with cols2[1]:
-#             st.write(f"Price: {row.get('discounted_price')}, Rating: {row.get('rating')}")
-#             if isinstance(r, tuple):
-#                 st.write(f"Sim score: {r[1]:.3f}")
-#             else:
-#                 st.write(f"Hybrid score: {r.get('score', 0):.3f}")
-#         st.markdown("---")
-
-# with col1:
-#     show_recs(col1, content_recs, "Content-based (embedding)")
-
-# with col2:
-#     show_recs(col2, hybrid_recs, "Hybrid (embedding + rating + price)")
-
-# streamlit_app.py — Fully patched improved UI (safe image handling + modern Streamlit cache)
 import streamlit as st
 import pandas as pd
 from recommend import recommend_similar_by_product, recommend_for_product_hybrid, load_meta
@@ -97,7 +10,6 @@ import html
 
 st.set_page_config(layout="wide", page_title="Product Recommender ")
 
-# Small CSS tweaks for nicer cards
 st.markdown(
     """
     <style>

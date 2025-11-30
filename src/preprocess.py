@@ -1,21 +1,3 @@
-# preprocess.py
-"""
-Reads ./data/amazon.csv -> cleans fields -> writes ./data/amazon_clean.csv
-Produces:
- - product_id (string)
- - product_name (string)
- - category (string)
- - discounted_price (int)
- - actual_price (int or NaN)
- - discount_percentage (float or NaN)
- - rating (float or NaN)
- - rating_count (int)
- - about_product (string)
- - user_reviews (string)
- - img_link, product_link
- - combined_text (string)  # for embedding
-"""
-
 import pandas as pd
 import numpy as np
 import re

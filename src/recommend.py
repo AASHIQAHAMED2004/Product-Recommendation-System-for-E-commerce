@@ -1,12 +1,3 @@
-# recommend.py
-"""
-Functions:
- - load_index()
- - recommend_similar_by_product(product_id, top_k=10)
- - recommend_for_product_hybrid(product_id, top_k=10, alpha=0.7)  # alpha=embedding weight
- - recommend_for_text_query(query_text, top_k=10)
-"""
-
 import numpy as np
 import pandas as pd
 from pathlib import Path

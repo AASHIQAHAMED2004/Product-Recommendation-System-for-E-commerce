@@ -1,11 +1,3 @@
-# build_embeddings.py
-"""
-Loads data from data/amazon_clean.csv, computes text embeddings using sentence-transformers,
-and writes:
- - data/embeddings.npy         (float32, shape [n_items, dim])
- - data/meta.csv               (product_id, product_name, rating, price, img_link, product_link, etc.)
-"""
-
 import numpy as np
 import pandas as pd
 from pathlib import Path
